@@ -1,0 +1,23 @@
+pg_stat_wal:
+  query: |
+    SELECT wal_bytes, wal_records, wal_fpi, wal_buffers_full, wal_write, wal_sync
+    FROM pg_catalog.pg_stat_wal
+  metrics:
+    - wal_bytes:
+        usage: COUNTER
+        description: Total WAL bytes generated
+    - wal_records:
+        usage: COUNTER
+        description: Total WAL records generated
+    - wal_fpi:
+        usage: COUNTER
+        description: Total WAL full-page images generated
+    - wal_buffers_full:
+        usage: COUNTER
+        description: Times WAL was written because WAL buffers were full
+    - wal_write:
+        usage: COUNTER
+        description: Total WAL write requests
+    - wal_sync:
+        usage: COUNTER
+        description: Total WAL sync requests
