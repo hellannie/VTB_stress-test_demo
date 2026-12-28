@@ -1,0 +1,7 @@
+includeObjectNames:
+  - "java.lang:*"
+  - "java.nio:type=BufferPool,*"
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+rules:
+  - pattern: ".*"
