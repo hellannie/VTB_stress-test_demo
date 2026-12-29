@@ -11,5 +11,5 @@ public interface ClientRepository extends JpaRepository<Client, Integer> {
 
     List<Client> findByNameStartingWith(String prefix);
 
-    List<Client> findAllByOrderByCreatedDesc(Limit limit);
+    List<Client> findAllByOrderByCreatedDescIdDesc(Limit limit);
 }

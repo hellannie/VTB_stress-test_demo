@@ -4,7 +4,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Limit;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -40,7 +39,7 @@ public class ClientController {
         if (size == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Parameter size is not set");
         }
-        return clients.findAllByOrderByCreatedDesc(Limit.of(size));
+        return clients.findAllByOrderByCreatedDescIdDesc(Limit.of(size));
     }
 
     @RequestMapping(path = "/{clientId}", method = RequestMethod.DELETE)
